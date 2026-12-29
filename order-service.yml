@@ -32,3 +32,8 @@ spring:
 app:
   jwt:
     secret: ${JWT_SECRET}
+
+services:
+  product-service:
+    url: http://localhost:8082
+    token: ${SERVICE_TOKEN}
