@@ -35,5 +35,5 @@ app:
 
 services:
   product-service:
-    url: http://localhost:8082
+    url: http://product-service
     token: ${SERVICE_TOKEN}

@@ -1,0 +1,35 @@
+server:
+  port: 8084
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+spring:
+  ai:
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      init:
+        pull-model-strategy: never
+      chat:
+        model: ${OLLAMA_MODEL:qwen2.5:7b}
+        temperature: 0.0
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+
+services:
+  product-service:
+    url: http://product-service
+  order-service:
+    url: http://order-service
