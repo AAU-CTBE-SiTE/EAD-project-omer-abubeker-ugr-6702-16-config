@@ -32,3 +32,5 @@ spring:
 app:
   jwt:
     secret: ${JWT_SECRET}
+  security:
+    service-token: ${SERVICE_TOKEN}
